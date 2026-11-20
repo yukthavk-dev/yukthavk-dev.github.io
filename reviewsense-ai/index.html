@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d31">
+  <title>ReviewSense AI</title>
+  <style>
+    :root{--navy:#101d31;--ink:#17263d;--muted:#718097;--line:#e4eaf1;--paper:#f4f7fa;--teal:#12a78b;--teal-dark:#087e6a;--green:#18845e;--red:#cc4c52;--amber:#b77a16;--blue:#4269aa;--white:#fff;--shadow:0 12px 40px rgba(19,42,68,.08)}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.5}button,input,textarea{font:inherit}button{cursor:pointer}
+    .topbar{height:76px;background:var(--navy);color:#fff;display:flex;align-items:center;padding:0 max(28px,calc((100vw - 1320px)/2));gap:13px}.brand-icon{width:39px;height:39px;border-radius:12px;background:linear-gradient(145deg,#27c6a3,#08816c);display:grid;place-items:center;font-size:21px}.brand{font-size:18px;font-weight:700;letter-spacing:.2px}.brand small{display:block;font-size:11px;font-weight:400;color:#aebbd0;letter-spacing:.35px}.top-right{margin-left:auto;display:flex;gap:8px;align-items:center;color:#b9c5d5;font-size:12px}.online{width:8px;height:8px;border-radius:50%;background:#3cd3a8;box-shadow:0 0 0 4px #3cd3a822}
+    .shell{max-width:1320px;margin:0 auto;padding:30px 26px 48px}.heading{display:flex;align-items:flex-end;justify-content:space-between;margin:0 0 23px}.heading h1{font-size:27px;line-height:1.2;margin:0 0 6px;letter-spacing:-.5px}.heading p{margin:0;color:var(--muted)}.privacy{background:#eaf7f3;color:#247964;border:1px solid #d2eee5;border-radius:20px;padding:7px 12px;font-size:12px}
+    .tabs{display:flex;border-bottom:1px solid var(--line);gap:6px;margin-bottom:22px}.tab{border:0;background:transparent;color:#738197;padding:12px 17px;font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}.tab.active{color:var(--teal-dark);border-bottom-color:var(--teal)}
+    .layout{display:grid;grid-template-columns:minmax(330px,.9fr) minmax(430px,1.1fr);gap:20px;align-items:start}.card{background:var(--white);border:1px solid #e6ebf1;border-radius:16px;box-shadow:var(--shadow)}.input-card{padding:24px}.card h2{font-size:17px;margin:0 0 3px}.sub{font-size:13px;color:var(--muted);margin:0 0 20px}.field{margin:0 0 17px}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:7px}.field input,.field textarea{display:block;width:100%;border:1px solid #d8e0ea;background:#fff;border-radius:9px;padding:11px 12px;color:var(--ink);outline:none;transition:border .16s,box-shadow .16s}.field input:focus,.field textarea:focus{border-color:#42b99f;box-shadow:0 0 0 3px #12a78b1b}.field input::placeholder,.field textarea::placeholder{color:#a1adbc}.field textarea{height:178px;resize:vertical}.field .hint{font-size:11px;color:#8b98aa;margin-top:5px}.analyze{width:100%;border:0;background:var(--teal);color:white;border-radius:9px;padding:12px 16px;font-weight:700;box-shadow:0 5px 12px #12a78b30}.analyze:hover{background:var(--teal-dark)}.examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.example{border:1px solid #e1e8ef;background:#f8fafc;color:#586981;border-radius:20px;font-size:11px;padding:6px 10px}.example:hover{border-color:#69c7b3;color:#147a67}.result-card{min-height:424px;padding:24px}.empty{height:375px;display:grid;place-content:center;text-align:center;color:#8b98aa}.empty-icon{font-size:39px;margin:0 auto 10px;filter:grayscale(.2)}.empty strong{color:#4c5e75;font-size:15px}.empty span{font-size:13px;margin-top:3px}.result-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;border-bottom:1px solid #edf0f4;padding-bottom:18px}.eyebrow{text-transform:uppercase;letter-spacing:1.1px;font-size:10px;font-weight:700;color:#8a98ab}.sentiment-pill{display:inline-flex;align-items:center;gap:7px;border-radius:22px;padding:7px 12px;font-size:13px;font-weight:700}.pill-positive{background:#e8f6ef;color:var(--green)}.pill-negative{background:#fff0f0;color:var(--red)}.pill-neutral{background:#eef2f6;color:#69798e}.pill-mixed{background:#fff6e5;color:var(--amber)}.pill-dot{width:7px;height:7px;background:currentColor;border-radius:50%}.confidence{text-align:right;color:#52637a;font-size:12px}.confidence b{display:block;font-size:14px;color:var(--ink)}.confidence small{color:#8a98ab}.summary{font-size:14px;color:#40526b;margin:15px 0 16px}.section-title{font-size:12px;text-transform:uppercase;letter-spacing:.75px;color:#8290a2;font-weight:700;margin:19px 0 9px}.evidence{border-left:3px solid #5ac1aa;background:#f1faf7;padding:10px 12px;color:#40586b;border-radius:0 8px 8px 0;font-size:13px;margin:7px 0}.aspect-table{width:100%;border-collapse:collapse;font-size:13px}.aspect-table th{text-align:left;font-size:11px;color:#8794a6;font-weight:650;padding:7px 8px;border-bottom:1px solid #edf0f4}.aspect-table td{padding:9px 8px;border-bottom:1px solid #f0f3f6;vertical-align:top}.aspect-table tr:last-child td{border-bottom:0}.mini-pill{font-size:11px;border-radius:14px;padding:3px 8px;font-weight:700;white-space:nowrap}.warn{background:#fff8e9;color:#896118;border:1px solid #f5e7c5;border-radius:8px;padding:9px 11px;margin-top:8px;font-size:12px}.review-flag{font-size:11px;color:#9a6310;margin-top:8px;font-weight:650}.report-footer{display:flex;gap:8px;justify-content:flex-end;border-top:1px solid #edf0f4;padding-top:13px;margin-top:16px}.secondary{border:1px solid #dce4ed;background:white;border-radius:8px;padding:8px 11px;color:#52637a;font-size:12px;font-weight:650}.secondary:hover{border-color:#79cbb9;color:#147a67}
+    .batch{display:none}.batch-layout{display:grid;grid-template-columns:minmax(300px,.75fr) minmax(500px,1.25fr);gap:20px;align-items:start}.upload-box{border:1.5px dashed #cbd6e2;border-radius:12px;background:#fafcfd;text-align:center;padding:28px 16px}.upload-box input{max-width:100%;font-size:12px;color:#66768c}.upload-box p{margin:8px 0 0;color:#8a98ab;font-size:12px}.batch-results{padding:23px;min-height:270px}.batch-empty{height:220px;display:grid;place-content:center;color:#91a0b2;text-align:center}.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.stat{border:1px solid #edf0f4;border-radius:10px;padding:11px}.stat span{display:block;color:#8794a6;font-size:11px}.stat b{font-size:20px}.bars{display:flex;gap:9px;align-items:flex-end;height:100px;padding:8px 6px 0;border-bottom:1px solid #e7edf3;margin:8px 0 15px}.bar-col{height:100%;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;font-size:10px;color:#77869a}.bar{width:min(32px,65%);border-radius:5px 5px 0 0;min-height:2px}.scroll-table{max-height:350px;overflow:auto}.review-cell{max-width:310px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.method{margin-top:18px;padding:13px 15px;background:#f6f9fb;border-radius:9px;color:#728197;font-size:11px}.footer{text-align:center;color:#a0aabb;font-size:11px;margin-top:26px}.hidden{display:none!important}
+    @media(max-width:900px){.layout,.batch-layout{grid-template-columns:1fr}.heading{align-items:flex-start;gap:10px;flex-direction:column}.result-card{min-height:300px}.empty{height:240px}}
+    @media(max-width:520px){.shell{padding:21px 13px 34px}.topbar{padding:0 15px}.top-right{font-size:0}.privacy{font-size:10px}.input-card,.result-card{padding:17px}.stat-grid{grid-template-columns:repeat(2,1fr)}.heading h1{font-size:24px}}
+  
+    /* Visual refresh: clearer hierarchy, aspect snapshots, and data charts. */
+    .topbar{background:linear-gradient(112deg,#0d1b2d 0%,#142b42 68%,#124457 100%)}
+    .brand-icon{box-shadow:0 8px 22px rgba(18,167,139,.25)}
+    .heading h1{letter-spacing:-.8px}
+    .privacy{display:inline-flex;align-items:center;box-shadow:0 5px 16px rgba(29,120,101,.06)}
+    .card{transition:box-shadow .18s ease,border-color .18s ease}
+    .card:hover{box-shadow:0 16px 42px rgba(19,42,68,.11);border-color:#dce7eb}
+    .analyze{transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+    .analyze:hover{transform:translateY(-1px);box-shadow:0 8px 18px #12a78b36}
+    button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #30b99c55;outline-offset:2px}
+    .result-head{padding:14px 15px;border:1px solid #edf0f4;border-left:4px solid #b8c3d0;border-radius:12px;background:linear-gradient(110deg,#fbfcfd,#fff);align-items:center}
+    .result-head.tone-positive{border-left-color:#18845e;background:linear-gradient(110deg,#f1faf5,#fff 72%)}
+    .result-head.tone-negative{border-left-color:#cc4c52;background:linear-gradient(110deg,#fff5f5,#fff 72%)}
+    .result-head.tone-neutral{border-left-color:#8090a5;background:linear-gradient(110deg,#f5f7fa,#fff 72%)}
+    .result-head.tone-mixed{border-left-color:#d39a2e;background:linear-gradient(110deg,#fff9ed,#fff 72%)}
+    .confidence{min-width:108px}
+    .confidence small:first-child{text-transform:uppercase;letter-spacing:.7px;font-size:9px;font-weight:700}
+    .summary{line-height:1.65}
+    .mini-pill.pill-positive{background:#e8f6ef;color:#18845e}
+    .mini-pill.pill-negative{background:#fff0f0;color:#cc4c52}
+    .mini-pill.pill-neutral{background:#eef2f6;color:#69798e}
+    .mini-pill.pill-mixed{background:#fff6e5;color:#a66d0c}
+    .aspect-overview{display:grid;grid-template-columns:minmax(205px,.8fr) minmax(230px,1.2fr);gap:13px;align-items:stretch}
+    .aspect-chart-panel,.chart-panel{border:1px solid #edf1f5;border-radius:13px;background:linear-gradient(145deg,#fbfcfe,#f7fafb);padding:14px}
+    .chart-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+    .chart-heading strong{display:block;font-size:13px;color:#24344b}
+    .chart-heading small{display:block;color:#8996a8;font-size:10px;margin-top:2px}
+    .donut-layout{display:flex;align-items:center;justify-content:center;gap:14px}
+    .donut{--donut-bg:conic-gradient(#dce5eb 0 100%);width:132px;height:132px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:var(--donut-bg);box-shadow:inset 0 0 0 1px rgba(23,38,61,.05)}
+    .donut--small{width:112px;height:112px}
+    .donut-hole{width:86px;height:86px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(20,42,66,.07)}
+    .donut-hole--small{width:72px;height:72px}
+    .donut-hole b{font-size:23px;line-height:1.05;color:#1d2c43;letter-spacing:-.7px}
+    .donut-hole--small b{font-size:20px}
+    .donut-hole small{font-size:9px;color:#8a98ab;text-transform:uppercase;letter-spacing:.65px;margin-top:4px}
+    .chart-legend{display:grid;gap:7px;min-width:115px}
+    .legend-row{display:flex;align-items:center;gap:7px;font-size:11px;color:#53647a;min-width:0}
+    .legend-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+    .legend-count{margin-left:auto;color:#24344b;font-weight:700;padding-left:8px}
+    .legend-share{color:#99a4b3;font-size:10px;min-width:38px;text-align:right}
+    .aspect-card-list{display:grid;gap:8px;align-content:start}
+    .aspect-card{border:1px solid #edf0f4;border-left:3px solid #8090a5;border-radius:10px;padding:10px 11px;background:#fff;min-width:0}
+    .aspect-card.tone-positive{border-left-color:#18845e}
+    .aspect-card.tone-negative{border-left-color:#cc4c52}
+    .aspect-card.tone-neutral{border-left-color:#8090a5}
+    .aspect-card.tone-mixed{border-left-color:#d39a2e}
+    .aspect-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .aspect-card-top b{font-size:12px;color:#263750}
+    .aspect-card-evidence{font-size:11px;color:#7b899b;line-height:1.45;margin-top:5px}
+    .batch-hero{display:grid;grid-template-columns:minmax(160px,.72fr) minmax(270px,1.28fr);gap:15px;align-items:center;border:1px solid #e5edf1;border-radius:15px;background:radial-gradient(circle at 92% 8%,#e5f7f3 0,transparent 36%),linear-gradient(130deg,#f7fbfa,#fff 65%);padding:17px;margin-bottom:15px}
+    .batch-hero-title h2{font-size:19px;letter-spacing:-.35px;margin:5px 0 3px;color:#1d3048}
+    .batch-hero-title p{font-size:11px;color:#7d8b9d;margin:0;line-height:1.5}
+    .review-queue{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #edf0f3;border-radius:10px;padding:9px 10px;margin-top:12px}
+    .review-queue-icon{width:27px;height:27px;border-radius:9px;background:#fff4df;color:#a66d0c;display:grid;place-items:center;font-weight:800}
+    .review-queue strong{display:block;font-size:11px;color:#43556c}
+    .review-queue small{display:block;font-size:9px;color:#98a3b1;margin-top:1px}
+    .batch-chart{background:rgba(255,255,255,.8);border:1px solid #edf1f4;border-radius:12px;padding:12px}
+    .batch-chart .donut{width:108px;height:108px}
+    .batch-chart .donut-hole{width:70px;height:70px}
+    .batch-chart .donut-hole b{font-size:19px}
+    .batch-chart .donut-layout{justify-content:flex-start}
+    .stat-grid{margin-bottom:14px}
+    .stat{background:#fff;position:relative;overflow:hidden;padding:10px 11px 9px;transition:transform .16s ease,box-shadow .16s ease}
+    .stat:hover{transform:translateY(-2px);box-shadow:0 8px 19px rgba(19,42,68,.07)}
+    .stat:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:#8090a5}
+    .stat-positive:before{background:#18845e}.stat-negative:before{background:#cc4c52}.stat-neutral:before{background:#8090a5}.stat-mixed:before{background:#d39a2e}
+    .stat b{display:block;font-size:23px;line-height:1.1;margin-top:3px;color:#20334b}
+    .stat small{display:block;color:#98a3b1;font-size:9px;margin-top:3px}
+    .chart-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(180px,.9fr);gap:10px;margin:14px 0 17px}
+    .aspect-stack{height:13px;display:flex;overflow:hidden;border-radius:20px;background:#edf1f5;margin:14px 0 11px;box-shadow:inset 0 1px 2px rgba(20,42,66,.05)}
+    .aspect-stack-segment{height:100%;min-width:2px;transition:width .35s ease}
+    .stack-empty{font-size:11px;color:#8996a8;padding:4px 0}
+    .attention-panel{display:flex;align-items:center;gap:12px;min-height:100%;border:1px solid #f1e8d6;border-radius:13px;padding:14px;background:linear-gradient(145deg,#fffaf0,#fff)}
+    .attention-number{width:48px;height:48px;flex:0 0 auto;border-radius:14px;background:#fff0ce;color:#946310;display:grid;place-items:center;font-size:20px;font-weight:750}
+    .attention-copy strong{font-size:12px;color:#43546a;display:block}
+    .attention-copy p{font-size:10px;color:#8d9aab;line-height:1.5;margin:3px 0 0}
+    .scroll-table{border:1px solid #edf0f4;border-radius:10px}
+    .scroll-table .aspect-table th{position:sticky;top:0;background:#f8fafb;z-index:1}
+    .aspect-table tbody tr:hover{background:#fbfdfd}
+    .method{border:1px solid #e8eef1;background:linear-gradient(100deg,#f8fbfa,#f7f9fb)}
+    @media(max-width:900px){.batch-hero{grid-template-columns:1fr}.chart-grid{grid-template-columns:1fr}}
+    @media(max-width:620px){.aspect-overview{grid-template-columns:1fr}.aspect-chart-panel .donut-layout{justify-content:flex-start}.batch-chart .donut-layout{justify-content:flex-start}}
+    @media(max-width:520px){.batch-hero{padding:14px}.donut-layout{gap:10px}.donut{width:112px;height:112px}.donut-hole{width:74px;height:74px}.chart-legend{min-width:0}.stat-grid{gap:8px}}
+
+    /* Warm, food-inspired palette and softer page surfaces. */
+    :root{--navy:#34232c;--ink:#302832;--muted:#80747c;--line:#eee2d8;--paper:#fff8ef;--teal:#df674c;--teal-dark:#bf4e39;--green:#3d7958;--red:#c94e43;--amber:#a96b10;--blue:#75607d;--white:#fffdf9;--shadow:0 14px 38px rgba(87,53,42,.10)}
+    body{background-color:#fff8ef;background-image:radial-gradient(ellipse at 4% 7%,rgba(255,202,145,.44),transparent 31rem),radial-gradient(ellipse at 94% 22%,rgba(212,229,197,.48),transparent 29rem),linear-gradient(180deg,#fff8ef 0%,#faf2e9 58%,#f7f1e9 100%);background-attachment:fixed}
+    .topbar{background:linear-gradient(112deg,#34232c 0%,#543442 52%,#914d3a 100%);box-shadow:0 7px 24px rgba(62,35,43,.16)}
+    .brand-icon{background:linear-gradient(145deg,#ffc46a,#e36b4e);color:#4b2930;box-shadow:0 8px 22px rgba(226,107,78,.25)}
+    .shell{position:relative}
+    .heading h1{color:#3b2a32;letter-spacing:-.8px}
+    .heading p{color:#847780}
+    .privacy{background:#fff4e4;color:#956333;border-color:#f1dfc9;box-shadow:0 5px 16px rgba(130,80,50,.06)}
+    .tabs{border-bottom-color:#eadbd0}
+    .tab{color:#8a7b80}
+    .tab.active{color:#a84937;border-bottom-color:#e56b4f}
+    .card{background:rgba(255,253,249,.96);border-color:#efe4da;box-shadow:0 14px 38px rgba(87,53,42,.10);backdrop-filter:blur(7px)}
+    .card:hover{border-color:#ead6c8;box-shadow:0 18px 45px rgba(87,53,42,.13)}
+    .input-card{background:linear-gradient(145deg,rgba(255,253,249,.98),rgba(255,247,236,.96))}
+    .result-card{background:linear-gradient(150deg,rgba(255,254,251,.99),rgba(255,250,243,.97))}
+    .field input,.field textarea{background:#fffefa;border-color:#eaded4;color:#3b3137}
+    .field input:focus,.field textarea:focus{border-color:#e98264;box-shadow:0 0 0 3px rgba(226,107,78,.14)}
+    .analyze{background:linear-gradient(100deg,#d95d49,#ec8755);box-shadow:0 7px 17px rgba(205,89,65,.22)}
+    .analyze:hover{background:linear-gradient(100deg,#c84f3d,#df7448);box-shadow:0 9px 21px rgba(205,89,65,.28)}
+    .example{background:#fff9f1;border-color:#efdfd0;color:#765d5c}
+    .example:hover{border-color:#e89b7b;color:#a84937;background:#fff4e9}
+    .result-head{border-color:#f0e6dc;border-left-color:#b9a8a1;background:linear-gradient(110deg,#fffaf3,#fffdf9 72%)}
+    .result-head.tone-positive{border-left-color:#54845d;background:linear-gradient(110deg,#f3f8ee,#fffdf9 72%)}
+    .result-head.tone-negative{border-left-color:#d35e4f;background:linear-gradient(110deg,#fff2ec,#fffdf9 72%)}
+    .result-head.tone-neutral{border-left-color:#988994;background:linear-gradient(110deg,#f7f2f0,#fffdf9 72%)}
+    .result-head.tone-mixed{border-left-color:#d69a36;background:linear-gradient(110deg,#fff5df,#fffdf9 72%)}
+    .sentiment-pill.pill-positive,.mini-pill.pill-positive{background:#e9f2e4;color:#39734f}
+    .sentiment-pill.pill-negative,.mini-pill.pill-negative{background:#fde9e3;color:#b94b3f}
+    .sentiment-pill.pill-neutral,.mini-pill.pill-neutral{background:#f0e9ed;color:#736570}
+    .sentiment-pill.pill-mixed,.mini-pill.pill-mixed{background:#fff0d2;color:#986012}
+    .evidence{border-left-color:#e27a58;background:#fff3e8;color:#594b4b}
+    .aspect-chart-panel,.chart-panel{border-color:#f0e5db;background:linear-gradient(145deg,#fffaf3,#fbf7f1)}
+    .donut-hole{background:#fffdf8}
+    .batch-hero{border-color:#efdfd0;background:radial-gradient(circle at 92% 8%,rgba(228,239,211,.78) 0,transparent 38%),radial-gradient(circle at 4% 100%,rgba(255,224,190,.55) 0,transparent 40%),linear-gradient(130deg,#fff7e9,#fffdf8 68%)}
+    .batch-chart{background:rgba(255,253,248,.88);border-color:#f0e5db}
+    .stat{background:#fffdf8;border-color:#f0e6dd}
+    .stat-positive:before{background:#54845d}.stat-negative:before{background:#d35e4f}.stat-neutral:before{background:#988994}.stat-mixed:before{background:#d69a36}
+    .upload-box{background:linear-gradient(145deg,#fff9f0,#fff3e8);border-color:#e8caba}
+    .secondary{background:#fffdf8;border-color:#eadbd0;color:#67565c}
+    .secondary:hover{border-color:#e69a7b;color:#a84937;background:#fff7ef}
+    .method{border-color:#eee0d3;background:linear-gradient(100deg,#fff6e9,#f8f5ef);color:#81747a}
+    .footer{color:#a39391}
+  
+    .classification-panel{border:1px solid #eadfd4;border-radius:14px;padding:15px;margin:14px 0 16px;background:radial-gradient(circle at 96% 0,rgba(255,222,187,.34),transparent 34%),linear-gradient(145deg,#fffaf3,#fffdf9 72%);box-shadow:0 7px 20px rgba(83,57,45,.045)}
+    .classification-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .classification-panel-head strong{display:block;font-size:14px;color:#332c32;margin-top:2px}
+    .method-badge{font-size:9px;text-transform:uppercase;letter-spacing:.7px;font-weight:750;color:#8b6755;background:#f7e9da;border:1px solid #f0ddca;border-radius:20px;padding:6px 9px;white-space:nowrap}
+    .classification-copy{font-size:12px;color:#554b50;line-height:1.6;background:rgba(255,255,255,.76);border-left:3px solid #df805d;border-radius:0 8px 8px 0;padding:10px 11px;margin:11px 0 12px}
+    .decision-path{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr;align-items:center;gap:5px;margin:9px 0 13px}
+    .decision-stage{display:flex;align-items:center;gap:8px;min-width:0;border:1px solid #eee5dc;background:#fffefa;border-radius:9px;padding:8px}
+    .stage-index{width:24px;height:24px;flex:0 0 auto;border-radius:8px;display:grid;place-items:center;background:#f7e9dc;color:#a5553e;font-size:10px;font-weight:750}
+    .decision-stage b{display:block;font-size:10px;color:#493d43;line-height:1.2}
+    .decision-stage small{display:block;font-size:9px;color:#90848a;line-height:1.3;margin-top:2px}
+    .decision-arrow{text-align:center;color:#c3a694;font-size:14px;font-weight:700}
+    .signal-dashboard{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(190px,.9fr);gap:10px}
+    .cue-panel,.cue-balance-panel{border:1px solid #efe6de;border-radius:10px;padding:10px;background:rgba(255,255,255,.72);min-width:0}
+    .cue-panel-title{font-size:10px;font-weight:750;color:#6e6168;text-transform:uppercase;letter-spacing:.65px;margin-bottom:7px}
+    .cue-lines{display:grid;gap:7px}
+    .cue-line{display:grid;grid-template-columns:70px 1fr;align-items:start;gap:7px}
+    .cue-line-label{font-size:10px;color:#7b7075;padding-top:3px}
+    .cue-chip-list{display:flex;gap:5px;flex-wrap:wrap}
+    .cue-chip{font-size:9px;line-height:1.2;border-radius:20px;padding:4px 7px;background:#f1eee9;color:#766d70;border:1px solid #eae4de}
+    .cue-chip.positive{background:#edf4e9;border-color:#dce9d4;color:#477351}
+    .cue-chip.negative{background:#fff0e9;border-color:#f4ddd3;color:#b35444}
+    .cue-none{font-size:10px;color:#9a8e93;font-style:italic;padding:3px 0}
+    .balance-caption{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:8px}
+    .balance-caption strong{font-size:10px;color:#675b61}
+    .balance-caption small{font-size:8px;color:#9b9094;text-align:right}
+    .balance-row{display:grid;grid-template-columns:55px 1fr 34px;align-items:center;gap:7px;margin:8px 0}
+    .balance-row label{font-size:9px;color:#81767c}
+    .balance-row b{font-size:9px;color:#62575d;text-align:right;font-variant-numeric:tabular-nums}
+    .balance-track{height:8px;background:#f0ece7;border-radius:20px;overflow:hidden}
+    .balance-fill{height:100%;border-radius:20px;min-width:0;transition:width .28s ease}
+    .balance-fill.positive{background:linear-gradient(90deg,#82a66c,#4f825d)}
+    .balance-fill.negative{background:linear-gradient(90deg,#f0a071,#d35e4f)}
+    .context-checks{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+    .context-chip{font-size:8px;border-radius:20px;background:#f6f0e8;color:#87786e;border:1px solid #eee4d8;padding:4px 7px}
+    .explain-footnote{font-size:9px;color:#998d90;margin-top:8px;line-height:1.4}
+    @media(max-width:650px){.signal-dashboard{grid-template-columns:1fr}.decision-path{grid-template-columns:1fr;gap:5px}.decision-arrow{transform:rotate(90deg);line-height:10px}.cue-line{grid-template-columns:66px 1fr}}
+
+    /* Livelier landing backdrop: layered fruit, citrus, and herb tones. */
+    body{position:relative;isolation:isolate;overflow-x:hidden;background-color:#fff5e9;background-image:radial-gradient(ellipse at 8% 15%,rgba(255,148,106,.27),transparent 23rem),radial-gradient(ellipse at 92% 4%,rgba(255,201,94,.30),transparent 26rem),radial-gradient(ellipse at 80% 72%,rgba(139,180,131,.22),transparent 30rem),radial-gradient(ellipse at 20% 92%,rgba(207,151,178,.17),transparent 28rem),linear-gradient(135deg,#fff7ed 0%,#fff1df 46%,#f2f5e9 100%);background-attachment:fixed}
+    body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(3px);opacity:.72;animation:ambientDrift 19s ease-in-out infinite alternate}
+    body:before{width:360px;height:360px;top:20vh;left:-170px;background:radial-gradient(circle at 58% 42%,rgba(255,139,101,.25),rgba(255,201,139,.10) 48%,transparent 72%)}
+    body:after{width:440px;height:440px;right:-215px;top:48vh;background:radial-gradient(circle at 42% 44%,rgba(134,174,122,.23),rgba(247,196,105,.12) 47%,transparent 72%);animation-delay:-8s}
+    @keyframes ambientDrift{from{transform:translate3d(0,-8px,0) scale(.98)}to{transform:translate3d(22px,18px,0) scale(1.04)}}
+    .topbar{position:relative;overflow:hidden;background:radial-gradient(ellipse at 83% -28%,rgba(255,204,119,.36),transparent 28rem),linear-gradient(112deg,#30212c 0%,#633344 47%,#b4543c 100%);box-shadow:0 9px 28px rgba(77,40,42,.20)}
+    .topbar:after{content:"";position:absolute;z-index:0;right:8%;top:-75px;width:210px;height:210px;border:1px solid rgba(255,244,222,.13);border-radius:50%;box-shadow:0 0 0 22px rgba(255,244,222,.035),0 0 0 48px rgba(255,244,222,.025);pointer-events:none}
+    .topbar>*{position:relative;z-index:1}
+    .brand-icon{background:linear-gradient(145deg,#ffd276,#ef7651 72%);color:#4b2930;box-shadow:0 8px 24px rgba(244,145,79,.34)}
+    .shell{max-width:1360px;padding-top:25px}
+    .heading{position:relative;overflow:hidden;isolation:isolate;padding:24px 25px;margin-bottom:20px;border:1px solid rgba(232,204,180,.74);border-radius:22px;background:linear-gradient(112deg,rgba(255,253,248,.92),rgba(255,238,220,.88) 59%,rgba(240,245,229,.88));box-shadow:0 14px 34px rgba(104,69,53,.08)}
+    .heading:after{content:"";position:absolute;z-index:-1;width:310px;height:310px;right:-60px;top:-185px;border-radius:50%;background:radial-gradient(circle at 45% 65%,rgba(255,167,112,.34),rgba(251,205,118,.20) 42%,transparent 70%);pointer-events:none}
+    .heading h1{font-size:30px;background:linear-gradient(95deg,#3b2934 4%,#9c4639 63%,#c1693d 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .heading p{color:#786a70}
+    .privacy{background:rgba(255,255,249,.86);border-color:#eadbc6;color:#726947;box-shadow:0 5px 16px rgba(130,80,50,.08)}
+    .tabs{gap:9px;border-bottom:1px solid rgba(201,167,145,.48)}
+    .tab{border-radius:11px 11px 0 0}
+    .tab.active{background:linear-gradient(180deg,rgba(255,237,219,.9),rgba(255,237,219,0));color:#a84937}
+    .input-card{background:linear-gradient(150deg,rgba(255,253,249,.96),rgba(255,242,228,.94) 72%,rgba(249,246,232,.95))}
+    .result-card{background:linear-gradient(150deg,rgba(255,254,251,.97),rgba(255,246,238,.95) 58%,rgba(244,247,237,.94))}
+    .batch-hero{background:radial-gradient(circle at 89% 0,rgba(246,202,110,.34),transparent 31%),radial-gradient(circle at 3% 100%,rgba(239,143,112,.20),transparent 35%),linear-gradient(125deg,#fff2df,#fffaf1 58%,#edf4e7)}
+    .card{box-shadow:0 15px 38px rgba(87,53,42,.09)}
+    @media(max-width:520px){.heading{padding:19px 16px;border-radius:17px}.heading h1{font-size:25px}.topbar:after{right:-90px}}
+    @media(prefers-reduced-motion:reduce){body:before,body:after{animation:none}}
+    /* Maroon and white product theme. */
+    body{background-color:#fff;background-image:radial-gradient(ellipse at 7% 8%,rgba(128,28,57,.10),transparent 27rem),radial-gradient(ellipse at 94% 26%,rgba(205,167,179,.18),transparent 30rem),radial-gradient(ellipse at 79% 88%,rgba(128,28,57,.07),transparent 28rem),linear-gradient(145deg,#fff 0%,#fdfafb 54%,#f8f3f5 100%)}
+    body:before{background:radial-gradient(circle at 58% 42%,rgba(125,28,56,.15),rgba(202,164,178,.09) 48%,transparent 72%);opacity:.55}
+    body:after{background:radial-gradient(circle at 42% 44%,rgba(166,91,117,.13),rgba(242,225,231,.14) 47%,transparent 72%);opacity:.52}
+    .topbar{background:radial-gradient(ellipse at 82% -28%,rgba(246,220,229,.17),transparent 27rem),linear-gradient(112deg,#280b16 0%,#58172d 49%,#7f2844 100%);box-shadow:0 9px 28px rgba(73,17,39,.20)}
+    .topbar:after{border-color:rgba(255,245,248,.15);box-shadow:0 0 0 22px rgba(255,245,248,.035),0 0 0 48px rgba(255,245,248,.025)}
+    .brand-icon{background:linear-gradient(145deg,#fff,#f4e6eb 72%);color:#681c35;box-shadow:0 8px 24px rgba(248,233,239,.20)}
+    .heading{border-color:#eadde2;background:linear-gradient(112deg,rgba(255,255,255,.97),rgba(253,246,249,.96) 62%,rgba(248,242,245,.95));box-shadow:0 14px 34px rgba(73,31,47,.07)}
+    .heading:after{background:radial-gradient(circle at 45% 65%,rgba(148,48,79,.18),rgba(221,190,202,.14) 42%,transparent 70%)}
+    .heading h1{background:linear-gradient(95deg,#35111f 4%,#721f3a 63%,#a14461 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .heading p{color:#786d72}
+    .privacy{background:#fff;border-color:#eadce2;color:#6c3448;box-shadow:0 5px 16px rgba(84,28,49,.06)}
+    .tabs{border-bottom-color:#e8dce1}
+    .tab{color:#81737a}
+    .tab.active{background:linear-gradient(180deg,#f8edf1,rgba(248,237,241,0));color:#681c35;border-bottom-color:#7e2341}
+    .card{background:rgba(255,255,255,.97);border-color:#eee4e8;box-shadow:0 15px 38px rgba(73,31,47,.075)}
+    .card:hover{border-color:#e6d4dc;box-shadow:0 18px 45px rgba(73,31,47,.11)}
+    .input-card{background:linear-gradient(150deg,#fff 0%,#fff 68%,#fcf7f9 100%)}
+    .result-card{background:linear-gradient(150deg,#fff 0%,#fff 56%,#fcf8fa 100%)}
+    .field input,.field textarea{background:#fff;border-color:#e5d9df;color:#392b32}
+    .field input:focus,.field textarea:focus{border-color:#8c3452;box-shadow:0 0 0 3px rgba(126,35,65,.12)}
+    .analyze{background:linear-gradient(100deg,#501329,#852744);box-shadow:0 7px 17px rgba(99,27,53,.22)}
+    .analyze:hover{background:linear-gradient(100deg,#3e0e20,#70203b);box-shadow:0 9px 21px rgba(99,27,53,.28)}
+    .example{background:#fff;border-color:#eadde2;color:#65545b}
+    .example:hover{border-color:#bb8296;color:#681c35;background:#fcf5f8}
+    .result-head{border-color:#eee4e8;background:linear-gradient(110deg,#fff,#fdf9fa 72%)}
+    .result-head.tone-positive{border-left-color:#54845d;background:linear-gradient(110deg,#f3f8ef,#fff 72%)}
+    .result-head.tone-negative{border-left-color:#c94e43;background:linear-gradient(110deg,#fff3ef,#fff 72%)}
+    .result-head.tone-neutral{border-left-color:#988994;background:linear-gradient(110deg,#f7f4f6,#fff 72%)}
+    .result-head.tone-mixed{border-left-color:#d39a36;background:linear-gradient(110deg,#fff7e7,#fff 72%)}
+    .classification-panel{border-color:#eadce2;background:radial-gradient(circle at 96% 0,rgba(236,214,223,.35),transparent 34%),linear-gradient(145deg,#fff,#fcf8fa 72%);box-shadow:0 7px 20px rgba(73,31,47,.045)}
+    .classification-copy{border-left-color:#7e2341;background:rgba(255,255,255,.9)}
+    .method-badge{color:#6c3448;background:#f7edf1;border-color:#eadbe2}
+    .cue-panel,.cue-balance-panel,.aspect-chart-panel,.chart-panel{border-color:#eee4e8;background:linear-gradient(145deg,#fff,#fcf9fa)}
+    .batch-hero{border-color:#e9dce1;background:radial-gradient(circle at 89% 0,rgba(229,208,217,.36),transparent 31%),radial-gradient(circle at 3% 100%,rgba(245,233,238,.48),transparent 35%),linear-gradient(125deg,#fff,#fbf6f8 58%,#f7f3f5)}
+    .batch-chart{background:rgba(255,255,255,.92);border-color:#eee4e8}
+    .stat{background:#fff;border-color:#eee4e8}
+    .upload-box{background:linear-gradient(145deg,#fff,#fbf5f8);border-color:#ddcbd3}
+    .evidence{border-left-color:#8e3654;background:#fbf3f6;color:#51454b}
+    .method{border-color:#eee4e8;background:linear-gradient(100deg,#fff,#f8f4f6);color:#776c72}
+    .secondary{background:#fff;border-color:#e8dce2;color:#5e4e56}
+    .secondary:hover{border-color:#bb8296;color:#681c35;background:#fcf6f8}
+    .footer{color:#9a8d93}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-icon">⌕</div>
+    <div class="brand">ReviewSense AI<small>PRODUCT REVIEW INTELLIGENCE</small></div>
+    <div class="top-right"><span class="online"></span> Ready to analyze</div>
+  </header>
+  <main class="shell">
+    <div class="heading"><div><h1>Understand what customers are saying</h1><p>Context-aware review insights in English and Hinglish.</p></div><span class="privacy">◉ &nbsp;Your analysis stays in this browser</span></div>
+    <nav class="tabs"><button class="tab active" data-tab="single">Single review</button><button class="tab" data-tab="batch">CSV analysis</button></nav>
+
+    <section id="single" class="layout">
+      <div class="card input-card">
+        <h2>Analyze a review</h2><p class="sub">Add a review and ReviewSense will explain its findings.</p>
+        <div class="field"><label for="product">Product name <span style="font-weight:400;color:#8996a8">(optional)</span></label><input id="product" placeholder="e.g. Phone X"></div>
+        <div class="field"><label for="review">Customer review</label><textarea id="review" placeholder="Camera is amazing but battery backup bahut kharab hai..."></textarea><div class="hint">English, Hinglish, informal spelling, and emojis are supported.</div></div>
+        <button id="analyze" class="analyze">Analyze review&nbsp; →</button>
+        <div class="examples"><button class="example" data-example="The camera is amazing but battery backup bahut kharab hai.">Mixed opinion</button><button class="example" data-example="Phone mast hai, camera badhiya hai.">Hinglish</button><button class="example" data-example="The box includes a cable and a paper manual.">Neutral</button></div>
+      </div>
+      <div id="result" class="card result-card"><div class="empty"><div class="empty-icon">◈</div><strong>Your review analysis will appear here</strong><span>Enter a review to see sentiment, aspects, and evidence.</span></div></div>
+    </section>
+
+    <section id="batch" class="batch">
+      <div class="batch-layout">
+        <div class="card input-card">
+          <h2>Analyze multiple reviews</h2><p class="sub">Upload a CSV file with one review per row.</p>
+          <div class="upload-box"><div style="font-size:27px">⇧</div><label for="csvfile" style="font-weight:650">Choose a CSV file</label><br><input id="csvfile" type="file" accept=".csv,text/csv"><p>Include a column named review, text, review_text, or content.</p></div>
+          <div class="field" style="margin-top:17px"><label>Optional product column</label><div class="hint">If present, name it product or product_name.</div></div>
+          <button id="batchAnalyze" class="analyze" disabled>Analyze CSV&nbsp; →</button>
+        </div>
+        <div id="batchResult" class="card batch-results"><div class="batch-empty">Your review summary will appear here.</div></div>
+      </div>
+    </section>
+    <div class="method">ReviewSense checks language cues, negation, contrast, product aspects, and selected irony patterns. Confidence is an evidence-based estimate, not a calibrated probability.</div>
+    <div class="footer">ReviewSense AI · English + Hinglish · Offline analysis</div>
+  </main>
+<script>
+(()=>{
+  const HINDI=new Set('hai hain tha thi nahi nahin mat bahut bohot accha achha acha bekar bakwas kharab karab sahi mast paisa paise wala wali liye lekin par bilkul zyada kam mehenga mehngi sasta milta mila kar karta karte ho raha rhi naya nayi kaafi dikkat chal chalta khareeda kharida achhi ghatiya badhiya shandar zabardast behtareen pasand khush maza pareshan faltu'.split(' '));
+  const ENGLISH=new Set('the and is was are were with this that not but for very good great bad love hate product camera battery screen display price quality delivery service performance buy bought works does'.split(' '));
+  const LEX={amazing:2.5,awesome:2.5,excellent:2.5,fantastic:2.2,great:2,good:1.5,brilliant:2.5,perfectly:1.5,exceeded:1.7,okay:.35,super:1.3,love:2.2,loved:2.2,perfect:2.5,best:2,beautiful:1.6,fast:1,smooth:1.2,comfortable:1.2,reliable:1.4,worth:1.2,recommend:1.6,happy:1.7,impressed:1.6,nice:1.2,value:.8,satisfied:1.5,durable:1.3,bright:1,delightful:1.7,bad:-1.8,terrible:-2.5,awful:-2.5,horrible:-2.5,poor:-1.8,worst:-2.5,hate:-2.2,waste:-2,disappointed:-2,disappointing:-2,slow:-1.5,lag:-1.5,lagging:-1.5,broken:-2,defective:-2.2,expensive:-1,overpriced:-1.8,cheap:-.5,uncomfortable:-1.4,unreliable:-1.7,useless:-2.3,refund:-.8,problem:-.9,issue:-.8,disgusting:-2.5,damaged:-2,poorly:-1.5,late:-1.2,drain:-1.8,drains:-1.8,draining:-1.8,regret:-1.8,mast:2,accha:1.5,badhiya:2,shandar:2,zabardast:2.3,sahi:1,behtareen:2.2,pasand:1.5,khush:1.5,maza:1.2,bekar:-1.8,bakwas:-2.3,kharab:-1.8,ghatiya:-2.3,bekaar:-1.8,mehenga:-1,mehngi:-1,pareshan:-1.5,dikkat:-1,faltu:-1.7,nuksan:-1.7,'😍':2,'❤':1.8,'❤️':1.8,'😊':1.5,'🙂':.8,'👍':.25,'😁':1.5,'😡':-2,'😠':-2,'😞':-1.6,'😢':-1.5,'👎':-1.5,'💔':-2};
+  const INT={very:1.35,really:1.25,extremely:1.6,bahut:1.35,too:1.15,so:1.15,bilkul:1.3};
+  const ASPECTS={Camera:['camera','photo','photos','picture','pictures','selfie','video quality'],Battery:['battery','backup','battery life','charging','charge'],Display:['display','screen','brightness','resolution'],Performance:['performance','speed','fast','slow','lag','lagging','processor','hang'],Price:['price','prices','cost','costs','value for money','worth','expensive','cheap','paisa'],Design:['design','look','looks','build','appearance','weight'],Delivery:['delivery','deliver','shipping','packaging','courier','arrived'], 'Customer service':['customer service','support','replacement','refund','seller'],Service:['service'],Quality:['quality','material','durability','product quality'],Sound:['sound','speaker','audio','volume','mic','microphone'],Software:['software','app','update','bug','interface','ui']};
+  const CONTRAST=new Set(['but','however','although','though','lekin','par','yet']);
+  const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const normalize=t=>t.toLowerCase().replace(/https?:\/\/\S+|www\.\S+/gi,' ').replace(/<[^>]+>/g,' ').replace(/\b(gr8)\b/g,'great').replace(/\b(gud)\b/g,'good').replace(/\b(awsm|osm)\b/g,'awesome').replace(/\b(acha|achha)\b/g,'accha').replace(/\b(bohot)\b/g,'bahut').replace(/\b(nhi|nahin)\b/g,'nahi').replace(/\b(karab)\b/g,'kharab').replace(/\bgo{2,}d+\b/g,'good').replace(/\bworstt+\b/g,'worst').replace(/([a-z])\1{3,}/g,'$1$1').replace(/\b(luv)\b/g,'love').replace(/\b(bekaar)\b/g,'bekar').replace(/\s+/g,' ').trim();
+  const tokensOf=t=>normalize(t).match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)?|[\p{Extended_Pictographic}]/gu)||[];
+  function language(text){const ws=tokensOf(text),h=ws.filter(w=>HINDI.has(w)).length,e=ws.filter(w=>ENGLISH.has(w)).length;const label=h&&e?'Mixed':h?'Hinglish':'English';return {label,confidence:(h+e)>=3&&h!==e?'High':(h+e)?'Medium':'Low'};}
+  function sarcasm(text){const patterns=[/\b(?:yeah\s+right|right|sure),?\s+(?:great|wonderful|perfect|fantastic)\b/i,/\b(?:great|wonderful|perfect)\s+(?:job|work)\s*[.!?]*\s*(?:not|🙄)/i,/\bjust what i needed\b/i,/\bwah kya (?:baat|product)\b/i];const wait=/\b(?:waited|wait|took)\s+(?:for\s+)?(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s*(?:hours?|hrs?)\b/i.test(text);const service=/\b(?:service|delivery|deliver)\b/i.test(text);const praise=/\b(?:amazing|great|excellent|fantastic|wonderful)\b/i.test(text);return patterns.some(r=>r.test(text))||(wait&&service&&(praise||/\bwow\b|!{2,}/i.test(text)));}
+  function score(text){let analysisText=text;const reversal=/\b(?:i\s+)?(?:thought|expected|assumed|feared)\b.{0,100}\b(?:but|however)\b.{0,40}\bactually\b/i.exec(text);if(reversal){const connector=/\b(?:but|however)\b/i.exec(text.slice(reversal.index));if(connector)analysisText=text.slice(reversal.index+connector.index+connector[0].length);}const clean=normalize(analysisText),ts=tokensOf(clean);let val=0,pos=[],neg=[],matched=[],positiveWeight=0,negativeWeight=0;for(let i=0;i<ts.length;i++){const t=ts[i];if(!(t in LEX))continue;let w=LEX[t],scope=[];for(let j=i-1;j>=Math.max(0,i-3);j--){const p=ts[j];if(CONTRAST.has(p)||/[.,;:!?]/.test(p))break;scope.push([p,j]);}let negated=false;for(const [p,j] of scope){if(['not','never','no','nahi','mat','hardly'].includes(p)){if(p==='not'&&ts[j+1]==='only')continue;negated=true;break;}}if(negated&&t!=='no')w*=-.8;for(const [int,f] of Object.entries(INT))if(scope.some(x=>x[0]===int))w*=f;val+=w;matched.push(t);(w>0?pos:neg).push(t);if(w>0)positiveWeight+=w;else negativeWeight+=Math.abs(w);}const priceHigh=/\b(?:prices?|costs?)\b[\w\s]{0,24}\b(?:high|expensive|overpriced)\b|\b(?:high|expensive|overpriced)\b[\w\s]{0,20}\b(?:prices?|costs?)\b/i.test(text);if(priceHigh){val-=1.8;negativeWeight+=1.8;matched.push('high prices');neg.push('high prices');}const waitPhrase=/\b(?:waited|wait|took)\s+(?:for\s+)?(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s*(?:hours?|hrs?)\b/i.test(text);const hasServiceContext=/\b(?:delivery|deliver|service)\b/i.test(text);if(waitPhrase&&hasServiceContext){val-=2;negativeWeight+=2;matched.push('long wait');neg.push('long wait');}if(/\bexpected\s+better\b/i.test(text)){val-=1.2;negativeWeight+=1.2;matched.push('expected better');neg.push('expected better');}if(/\bwithout\s+(?:any\s+)?issues?\b/i.test(text)){val+=1.5;positiveWeight+=1.5;matched.push('without');pos.push('without');}if(/\bstopped\s+working\b/i.test(text)){val-=2.5;negativeWeight+=2.5;matched.push('stopped working');neg.push('stopped working');}let label=pos.length&&neg.length&&Math.abs(val)<2.5?'Mixed':val>=.75?'Positive':val<=-.75?'Negative':'Neutral';const sark=sarcasm(text);let confidence=sark||!matched?'Low':matched.length>=2&&Math.abs(val)>=1.5?'High':'Medium';const sentences=(text.match(/[^.!?\n]+[.!?]?/g)||[text]).map(x=>x.trim()).filter(Boolean);const evidence=[...new Set(sentences.filter(s=>matched.some(t=>new RegExp('(^|[^\\p{L}\\p{N}])'+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^\\p{L}\\p{N}]|$)','iu').test(s))))].slice(0,4);return {label,confidence,val,pos,neg,matched,evidence,sarcasm:sark,positive_weight:positiveWeight,negative_weight:negativeWeight};}
+  function languageAliasMatch(s,term){const re=new RegExp('(^|[^\\p{L}\\p{N}])'+term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^\\p{L}\\p{N}]|$)','iu');return re.test(s);}
+  function analyze(review,product=''){if(!String(review||'').trim())throw new Error('Enter a review first.');const original=String(review).trim(),lang=language(original),overall=score(original),sentences=(original.match(/[^.!?\n]+[.!?]?/g)||[original]).map(x=>x.trim()).filter(Boolean),aspects=[];for(const [name,aliases] of Object.entries(ASPECTS)){let found=sentences.filter(s=>aliases.some(a=>languageAliasMatch(s,a)));if(name==='Service')found=found.filter(s=>!/\b(?:delivery|customer)\s+service\b/i.test(s));if(!found.length)continue;let focused=[];for(const s of found){const clauses=s.split(/\b(?:but|however|although|though|lekin|par|yet|and|aur)\b/i);const hit=clauses.map(x=>x.trim().replace(/^[,;: ]+|[,;: ]+$/g,'')).filter(c=>aliases.some(a=>languageAliasMatch(c,a)));focused.push(...(hit.length?hit:[s]));}if(name==='Service'){const waits=sentences.filter(s=>/\b(?:waited|wait|took)\s+(?:for\s+)?(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s*(?:hours?|hrs?)\b/i.test(s));if(waits.length){found=[...new Set([...found,...waits])];focused.push(...waits);}}const as=score(focused.join(' '));aspects.push({aspect:name,sentiment:as.label,evidence:found,confidence:as.confidence,positive_cues:as.pos,negative_cues:as.neg,positive_weight:as.positive_weight,negative_weight:as.negative_weight});}
+    let label=overall.label,warnings=[],aspectAdjusted=false;
+    const polarity=new Set(aspects.filter(a=>['Positive','Negative'].includes(a.sentiment)).map(a=>a.sentiment));
+    if(polarity.size===2&&['Positive','Negative'].includes(label)){label='Mixed';aspectAdjusted=true;warnings.push('Overall sentiment was adjusted to Mixed because product aspects have opposing evidence.');}
+    if(overall.sarcasm)warnings.push('A possible sarcasm or irony pattern was detected; sentiment may be misread.');
+    if(label==='Mixed'&&!warnings.some(w=>w.includes('adjusted')))warnings.push('The review contains positive and negative evidence.');
+    if(original.split(/\s+/).length<=3)warnings.push('The review is very short, so the interpretation may lack context.');
+    let needs=overall.confidence==='Low'||overall.sarcasm;
+    if(label==='Neutral'&&!overall.matched.length){warnings.push('No clear sentiment cue was found; human review is recommended.');needs=true;}
+    const evidence=overall.evidence.length?overall.evidence:[...new Set(aspects.flatMap(a=>a.evidence))].slice(0,4);
+    const uniqueCues=items=>[...new Set(items)].slice(0,5);
+    const cueText=items=>uniqueCues(items).join(', ')||'no clear cue words';
+    const positiveAspects=aspects.filter(a=>a.sentiment==='Positive').map(a=>a.aspect);
+    const negativeAspects=aspects.filter(a=>a.sentiment==='Negative').map(a=>a.aspect);
+    let classificationExplanation;
+    if(aspectAdjusted){classificationExplanation=`Positive signals were found for ${positiveAspects.join(', ')} and negative signals for ${negativeAspects.join(', ')}. Since the aspects point in different directions, the overall result is Mixed.`;}
+    else if(label==='Mixed'){classificationExplanation=`The review contains positive cues (${cueText(overall.pos)}) and negative cues (${cueText(overall.neg)}). Neither side clearly dominates, so the overall result is Mixed.`;}
+    else if(label==='Neutral'&&!overall.matched.length){classificationExplanation='No supported positive or negative wording matched the review. ReviewSense uses Neutral when it finds no clear sentiment signal, and recommends human review for this low-evidence result.';}
+    else if(label==='Neutral'){classificationExplanation='Some sentiment cues matched, but their combined rule score stayed between the positive and negative ranges, so the result is Neutral.';}
+    else if(label==='Positive'){classificationExplanation=`Positive cues (${cueText(overall.pos)}) outweighed the negative cues (${cueText(overall.neg)}), so the rule-based decision is Positive.`;}
+    else{classificationExplanation=`Negative cues (${cueText(overall.neg)}) outweighed the positive cues (${cueText(overall.pos)}), so the rule-based decision is Negative.`;}
+    const contextChecks=[];
+    if(/\b(?:not|never|no|nahi|nahin|mat|hardly)\b/i.test(original))contextChecks.push('Negation word present');
+    if(/\b(?:but|however|although|though|lekin|par|yet)\b/i.test(original))contextChecks.push('Contrast wording present');
+    if(aspects.length)contextChecks.push(`${aspects.length} product aspect${aspects.length===1?'':'s'} checked`);
+    if(overall.sarcasm)contextChecks.push('Possible irony pattern flagged');
+    if(!contextChecks.length)contextChecks.push('No special context cue detected');
+    return {original_review:original,product:product.trim()||null,detected_language:lang.label,language_confidence:lang.confidence,overall_sentiment:label,aspects,evidence,explanation:label==='Mixed'?'The review expresses both favorable and unfavorable opinions.':label==='Neutral'?'The review contains no strong, consistent positive or negative signal.':`The review is classified as ${label.toLowerCase()} based on its sentiment-bearing wording.`,classification_explanation:classificationExplanation,sentiment_signals:{positive_cues:uniqueCues(overall.pos),negative_cues:uniqueCues(overall.neg),positive_weight:overall.positive_weight,negative_weight:overall.negative_weight,context_checks:contextChecks},confidence:overall.confidence,confidence_note:'Evidence-based heuristic; not a calibrated probability.',ambiguity_warnings:warnings,needs_human_review:needs};}
+
+  const SENTIMENT_ORDER=['Positive','Negative','Neutral','Mixed'];
+  const SENTIMENT_COLORS={Positive:'#54845d',Negative:'#d35e4f',Neutral:'#988994',Mixed:'#d69a36'};
+  function sentimentCounts(items,getLabel){const counts=Object.fromEntries(SENTIMENT_ORDER.map(k=>[k,0]));for(const item of items){const label=getLabel(item);if(Object.prototype.hasOwnProperty.call(counts,label))counts[label]++;}return counts;}
+  function donutChart(counts,totalLabel,variant='small'){
+    const total=SENTIMENT_ORDER.reduce((sum,k)=>sum+counts[k],0);let cursor=0;
+    const slices=SENTIMENT_ORDER.filter(k=>counts[k]>0).map(k=>{const start=cursor;cursor+=counts[k]/Math.max(1,total)*100;return `${SENTIMENT_COLORS[k]} ${start.toFixed(2)}% ${cursor.toFixed(2)}%`;});
+    const description=SENTIMENT_ORDER.map(k=>`${k} ${counts[k]}`).join(', ');
+    return `<div class="donut donut--${variant}" style="--donut-bg:conic-gradient(${slices.join(',')||'#dce5eb 0 100%'})" role="img" aria-label="${escapeHtml(description)}"><div class="donut-hole donut-hole--${variant}"><b>${total}</b><small>${escapeHtml(totalLabel)}</small></div></div>`;
+  }
+  function sentimentLegend(counts,showShare=true){
+    const total=SENTIMENT_ORDER.reduce((sum,k)=>sum+counts[k],0);
+    return `<div class="chart-legend">${SENTIMENT_ORDER.map(k=>`<div class="legend-row"><i class="legend-dot" style="background:${SENTIMENT_COLORS[k]}"></i><span>${k}</span><b class="legend-count">${counts[k]}</b>${showShare?`<span class="legend-share">${total?(counts[k]/total*100).toFixed(0):0}%</span>`:''}</div>`).join('')}</div>`;
+  }
+
+  function classificationVisual(a){
+    const s=a.sentiment_signals||{positive_cues:[],negative_cues:[],positive_weight:0,negative_weight:0,context_checks:[]};
+    const positive=s.positive_cues||[],negative=s.negative_cues||[],checks=s.context_checks||[];
+    const max=Math.max(s.positive_weight||0,s.negative_weight||0,0.1);
+    const posWidth=(s.positive_weight||0)?Math.max(3,(s.positive_weight/max)*100):0;
+    const negWidth=(s.negative_weight||0)?Math.max(3,(s.negative_weight/max)*100):0;
+    const chips=(items,tone)=>items.length?items.map(x=>`<span class="cue-chip ${tone}">${escapeHtml(x)}</span>`).join(''):`<span class="cue-none">No matched cues</span>`;
+    return `<div class="classification-panel"><div class="classification-panel-head"><div><span class="eyebrow">Decision explanation</span><strong>How this result was classified</strong></div><span class="method-badge">Rule-based signals</span></div><p class="classification-copy">${escapeHtml(a.classification_explanation||a.explanation)}</p><div class="decision-path"><div class="decision-stage"><span class="stage-index">01</span><div><b>Words matched</b><small>${positive.length} positive · ${negative.length} negative cues</small></div></div><span class="decision-arrow">→</span><div class="decision-stage"><span class="stage-index">02</span><div><b>Context checked</b><small>${checks.map(escapeHtml).join(' · ')}</small></div></div><span class="decision-arrow">→</span><div class="decision-stage"><span class="stage-index">03</span><div><b>Final label</b><small>${escapeHtml(a.overall_sentiment)} result</small></div></div></div><div class="signal-dashboard"><div class="cue-panel"><div class="cue-panel-title">Evidence cues detected</div><div class="cue-lines"><div class="cue-line"><span class="cue-line-label">Positive</span><div class="cue-chip-list">${chips(positive,'positive')}</div></div><div class="cue-line"><span class="cue-line-label">Negative</span><div class="cue-chip-list">${chips(negative,'negative')}</div></div></div></div><div class="cue-balance-panel"><div class="balance-caption"><strong>Review-wide wording cues</strong><small>heuristic units · not probability</small></div><div class="balance-row"><label>Positive</label><div class="balance-track"><div class="balance-fill positive" style="width:${posWidth.toFixed(1)}%"></div></div><b>${(s.positive_weight||0).toFixed(1)}</b></div><div class="balance-row"><label>Negative</label><div class="balance-track"><div class="balance-fill negative" style="width:${negWidth.toFixed(1)}%"></div></div><b>${(s.negative_weight||0).toFixed(1)}</b></div><div class="context-checks">${checks.map(x=>`<span class="context-chip">${escapeHtml(x)}</span>`).join('')}</div></div></div><div class="explain-footnote">The bars summarize review-wide wording cues. The aspect chart below shows aspect-level results. Neither chart is a calibrated probability.</div></div>`;
+  }
+
+  function aspectVisual(aspects){
+    if(!aspects.length)return '<div class="section-title">Aspect sentiment</div><div style="font-size:13px;color:#8491a3">No supported product aspect was detected.</div>';
+    const counts=sentimentCounts(aspects,x=>x.sentiment);
+    const cards=aspects.map(x=>`<div class="aspect-card tone-${x.sentiment.toLowerCase()}"><div class="aspect-card-top"><b>${escapeHtml(x.aspect)}</b><span class="mini-pill pill-${x.sentiment.toLowerCase()}">${escapeHtml(x.sentiment)}</span></div><div class="aspect-card-evidence">${x.evidence.map(escapeHtml).join(' · ')||'No supporting phrase captured.'}</div></div>`).join('');
+    return `<div class="section-title">Aspect sentiment</div><div class="aspect-overview"><div class="aspect-chart-panel"><div class="chart-heading"><div><strong>Aspect balance</strong><small>Share of detected aspects</small></div></div><div class="donut-layout">${donutChart(counts,'aspects','small')}${sentimentLegend(counts,false)}</div></div><div class="aspect-card-list">${cards}</div></div>`;
+  }
+
+  function pill(label){return `<span class="sentiment-pill pill-${label.toLowerCase()}"><i class="pill-dot"></i>${label}</span>`;}
+  function render(a){
+    const aspectHtml=aspectVisual(a.aspects);const explanationVisual=classificationVisual(a);
+    const ev=a.evidence.length?`<div class="section-title">Supporting evidence</div>${a.evidence.map(x=>`<div class="evidence">“${escapeHtml(x)}”</div>`).join('')}`:'';
+    const warnings=a.ambiguity_warnings.map(w=>`<div class="warn">⚠ &nbsp;${escapeHtml(w)}</div>`).join('');
+    return `<div class="result-head tone-${a.overall_sentiment.toLowerCase()}"><div><div class="eyebrow">Overall sentiment</div><div style="margin-top:8px">${pill(a.overall_sentiment)}</div></div><div class="confidence"><small>Confidence</small><b>${a.confidence}</b><small>${a.detected_language} · ${a.language_confidence} signal</small></div></div><div class="summary">${escapeHtml(a.explanation)}${a.aspects.length?` Detected ${a.aspects.length} product aspect(s).`:''}</div>${ev}${explanationVisual}${aspectHtml}${warnings}${a.needs_human_review?'<div class="review-flag">Human verification recommended</div>':''}<div class="report-footer"><button id="downloadOne" class="secondary">Download report</button></div>`;
+  }
+
+  let lastAnalysis=null;document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));document.getElementById('single').style.display=btn.dataset.tab==='single'?'grid':'none';document.getElementById('batch').style.display=btn.dataset.tab==='batch'?'block':'none';}));
+  document.querySelectorAll('.example').forEach(b=>b.addEventListener('click',()=>{document.getElementById('review').value=b.dataset.example;}));
+  document.getElementById('analyze').addEventListener('click',()=>{const box=document.getElementById('result');try{lastAnalysis=analyze(document.getElementById('review').value,document.getElementById('product').value);box.innerHTML=render(lastAnalysis);document.getElementById('downloadOne').addEventListener('click',()=>download('reviewsense-report.json',JSON.stringify(lastAnalysis,null,2),'application/json'));}catch(e){box.innerHTML=`<div class="empty"><strong>${escapeHtml(e.message)}</strong></div>`;}});
+  function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{}));
+  const fileInput=document.getElementById('csvfile'),batchButton=document.getElementById('batchAnalyze');fileInput.addEventListener('change',()=>{batchButton.disabled=!fileInput.files.length;});
+  function parseCsv(text){const rows=[];let row=[],cell='',quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'&&text[i+1]==='"'){cell+='"';i++;}else if(c==='"')quoted=false;else cell+=c;}else if(c==='"')quoted=true;else if(c===','){row.push(cell);cell='';}else if(c==='\n'){row.push(cell.replace(/\r$/,''));rows.push(row);row=[];cell='';}else cell+=c;}if(cell.length||row.length){row.push(cell.replace(/\r$/,''));rows.push(row);}return rows.filter(r=>r.some(c=>String(c).trim()));}
+  function csvEscape(x){const s=typeof x==='string'?x:JSON.stringify(x);return '"'+String(s??'').replace(/"/g,'""')+'"';}
+  let batchData=[];
+  batchButton.addEventListener('click',async()=>{
+    const out=document.getElementById('batchResult');
+    try{
+      const rows=parseCsv(await fileInput.files[0].text());
+      if(rows.length<2)throw new Error('This CSV has no review rows.');
+      const headers=rows[0].map(x=>x.trim().toLowerCase());
+      const ri=headers.findIndex(x=>['review','text','review_text','content'].includes(x));
+      const pi=headers.findIndex(x=>['product','product_name','item'].includes(x));
+      if(ri<0)throw new Error('Add a review, text, review_text, or content column.');
+      batchData=rows.slice(1).map(r=>analyze(r[ri]||'',pi>=0?r[pi]||'':''));
+
+      const order=SENTIMENT_ORDER;
+      const counts=sentimentCounts(batchData,x=>x.overall_sentiment);
+      const total=batchData.length;
+      const flagged=batchData.filter(x=>x.needs_human_review).length;
+      const stats=order.map(k=>`<div class="stat stat-${k.toLowerCase()}"><span>${k}</span><b>${counts[k]}</b><small>${total?(counts[k]/total*100).toFixed(1):0}% of reviews</small></div>`).join('');
+      const chartLegend=sentimentLegend(counts,true);
+
+      const aspectItems=batchData.flatMap(x=>x.aspects);
+      const aspectCounts=sentimentCounts(aspectItems,x=>x.sentiment);
+      const aspectTotal=aspectItems.length;
+      const aspectSegments=order.filter(k=>aspectCounts[k]>0).map(k=>`<span class="aspect-stack-segment" style="width:${(aspectCounts[k]/Math.max(1,aspectTotal)*100).toFixed(2)}%;background:${SENTIMENT_COLORS[k]}" title="${k}: ${aspectCounts[k]}"></span>`).join('');
+      const aspectChart=aspectTotal?`<div class="aspect-stack" role="img" aria-label="Aspect sentiment distribution: ${escapeHtml(order.map(k=>`${k} ${aspectCounts[k]}`).join(', '))}">${aspectSegments}</div>${sentimentLegend(aspectCounts,true)}`:'<div class="stack-empty">No product aspects were detected in this batch.</div>';
+
+      const aspectRows={};
+      batchData.forEach(x=>x.aspects.forEach(a=>{const key=a.aspect+'|'+a.sentiment;aspectRows[key]=(aspectRows[key]||0)+1;}));
+      const aspectTable=Object.entries(aspectRows).map(([key,count])=>{const [aspect,sentiment]=key.split('|');return `<tr><td>${escapeHtml(aspect)}</td><td><span class="mini-pill pill-${sentiment.toLowerCase()}">${escapeHtml(sentiment)}</span></td><td>${count}</td></tr>`;}).join('');
+      const resultRows=batchData.map(x=>`<tr><td class="review-cell" title="${escapeHtml(x.original_review)}">${escapeHtml(x.original_review)}</td><td>${escapeHtml(x.detected_language)}</td><td><span class="mini-pill pill-${x.overall_sentiment.toLowerCase()}">${escapeHtml(x.overall_sentiment)}</span></td><td>${x.confidence}</td><td>${x.needs_human_review?'Yes':'No'}</td></tr>`).join('');
+
+      out.innerHTML=`<div class="batch-hero"><div class="batch-hero-title"><div class="eyebrow">Batch snapshot</div><h2>${total} reviews analyzed</h2><p>Sentiment labels across the uploaded file.</p><div class="review-queue"><span class="review-queue-icon">!</span><div><strong>${flagged} flagged for human review</strong><small>Based on the agent's ambiguity checks</small></div></div></div><div class="batch-chart"><div class="chart-heading"><div><strong>Sentiment mix</strong><small>Share of review labels</small></div></div><div class="donut-layout">${donutChart(counts,'reviews','batch')}${chartLegend}</div></div></div><div class="stat-grid">${stats}</div><div class="chart-grid"><div class="chart-panel"><div class="chart-heading"><div><strong>Aspect sentiment mix</strong><small>${aspectTotal} detected aspect signals</small></div></div>${aspectChart}</div><div class="attention-panel"><div class="attention-number">${flagged}</div><div class="attention-copy"><strong>Review queue</strong><p>${flagged?`${flagged} review${flagged===1?'':'s'} may need a person to check the wording or context.`:'No reviews were flagged by the current ambiguity rules.'}</p></div></div></div><div class="section-title">Review results (${total})</div><div class="scroll-table"><table class="aspect-table"><thead><tr><th>Review</th><th>Language</th><th>Sentiment</th><th>Confidence</th><th>Review?</th></tr></thead><tbody>${resultRows}</tbody></table></div>${aspectTable?`<div class="section-title">Aspect breakdown</div><table class="aspect-table"><thead><tr><th>Aspect</th><th>Sentiment</th><th>Reviews</th></tr></thead><tbody>${aspectTable}</tbody></table>`:''}<div class="report-footer"><button id="downloadCsv" class="secondary">Download CSV</button><button id="downloadJson" class="secondary">Download JSON</button></div>`;
+
+      document.getElementById('downloadCsv').addEventListener('click',()=>{
+        const cols=['original_review','product','detected_language','overall_sentiment','aspects','evidence','confidence','ambiguity_warnings','needs_human_review'];
+        const lines=[cols.map(csvEscape).join(','),...batchData.map(x=>cols.map(k=>csvEscape(x[k])).join(','))];
+        download('reviewsense-analysis.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8');
+      });
+      document.getElementById('downloadJson').addEventListener('click',()=>download('reviewsense-analysis.json',JSON.stringify(batchData,null,2),'application/json'));
+    }catch(e){out.innerHTML=`<div class="warn">${escapeHtml(e.message)}</div>`;}
+  });
+
+})();
+</script>
+</body>
+</html>
+
