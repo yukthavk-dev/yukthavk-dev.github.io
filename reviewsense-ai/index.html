@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101d31">
-  <title>ReviewSense AI</title>
+  <title>OPINIWEAVE AI</title>
   <style>
     :root{--navy:#101d31;--ink:#17263d;--muted:#718097;--line:#e4eaf1;--paper:#f4f7fa;--teal:#12a78b;--teal-dark:#087e6a;--green:#18845e;--red:#cc4c52;--amber:#b77a16;--blue:#4269aa;--white:#fff;--shadow:0 12px 40px rgba(19,42,68,.08)}
     *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.5}button,input,textarea{font:inherit}button{cursor:pointer}
@@ -249,12 +249,14 @@
     .secondary{background:#fff;border-color:#e8dce2;color:#5e4e56}
     .secondary:hover{border-color:#bb8296;color:#681c35;background:#fcf6f8}
     .footer{color:#9a8d93}
+    .examples-label{margin:14px 0 6px;color:#8b98aa;font-size:11px;font-weight:650}
+    .examples{margin-top:7px}
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand-icon">⌕</div>
-    <div class="brand">ReviewSense AI<small>PRODUCT REVIEW INTELLIGENCE</small></div>
+    <div class="brand">OPINIWEAVE AI<small>PRODUCT REVIEW INTELLIGENCE</small></div>
     <div class="top-right"><span class="online"></span> Ready to analyze</div>
   </header>
   <main class="shell">
@@ -263,11 +265,18 @@
 
     <section id="single" class="layout">
       <div class="card input-card">
-        <h2>Analyze a review</h2><p class="sub">Add a review and ReviewSense will explain its findings.</p>
+        <h2>Analyze a review</h2><p class="sub">Add a review and OPINIWEAVE AI will explain its findings.</p>
         <div class="field"><label for="product">Product name <span style="font-weight:400;color:#8996a8">(optional)</span></label><input id="product" placeholder="e.g. Phone X"></div>
         <div class="field"><label for="review">Customer review</label><textarea id="review" placeholder="Camera is amazing but battery backup bahut kharab hai..."></textarea><div class="hint">English, Hinglish, informal spelling, and emojis are supported.</div></div>
         <button id="analyze" class="analyze">Analyze review&nbsp; →</button>
-        <div class="examples"><button class="example" data-example="The camera is amazing but battery backup bahut kharab hai.">Mixed opinion</button><button class="example" data-example="Phone mast hai, camera badhiya hai.">Hinglish</button><button class="example" data-example="The box includes a cable and a paper manual.">Neutral</button></div>
+        <div class="examples-label">Try an example review:</div>
+        <div class="examples" role="group" aria-label="Example reviews">
+          <button type="button" class="example" data-product="Travel mug" data-example="I really like this travel mug; it keeps my coffee warm.">Positive · English</button>
+          <button type="button" class="example" data-product="Phone" data-example="The phone overheats when I use the camera.">Negative · English</button>
+          <button type="button" class="example" data-product="Printer" data-example="Can this printer connect to a 5 GHz Wi-Fi network?">Neutral · English</button>
+          <button type="button" class="example" data-product="Cup" data-example="The cup looks beautiful, yet its handle snapped this morning.">Mixed · English</button>
+          <button type="button" class="example" data-product="Phone" data-example="Phone ka design mast hai, par speaker ki awaaz bekar lagti hai.">Mixed · Hinglish</button>
+        </div>
       </div>
       <div id="result" class="card result-card"><div class="empty"><div class="empty-icon">◈</div><strong>Your review analysis will appear here</strong><span>Enter a review to see sentiment, aspects, and evidence.</span></div></div>
     </section>
@@ -283,8 +292,8 @@
         <div id="batchResult" class="card batch-results"><div class="batch-empty">Your review summary will appear here.</div></div>
       </div>
     </section>
-    <div class="method">ReviewSense checks language cues, negation, contrast, product aspects, and selected irony patterns. Confidence is an evidence-based estimate, not a calibrated probability.</div>
-    <div class="footer">ReviewSense AI · English + Hinglish · Offline analysis</div>
+    <div class="method">OPINIWEAVE AI checks language cues, negation, contrast, product aspects, and selected irony patterns. Confidence is an evidence-based estimate, not a calibrated probability.</div>
+    <div class="footer">OPINIWEAVE AI · English + Hinglish · Offline analysis</div>
   </main>
 <script>
 (()=>{
@@ -349,7 +358,7 @@
     let classificationExplanation;
     if(aspectAdjusted){classificationExplanation=`Positive signals were found for ${positiveAspects.join(', ')} and negative signals for ${negativeAspects.join(', ')}. Since the aspects point in different directions, the overall result is Mixed.`;}
     else if(label==='Mixed'){classificationExplanation=`The review contains positive cues (${cueText(overall.pos)}) and negative cues (${cueText(overall.neg)}). Neither side clearly dominates, so the overall result is Mixed.`;}
-    else if(label==='Neutral'&&!overall.matched.length){classificationExplanation='No supported positive or negative wording matched the review. ReviewSense uses Neutral when it finds no clear sentiment signal, and recommends human review for this low-evidence result.';}
+    else if(label==='Neutral'&&!overall.matched.length){classificationExplanation='No supported positive or negative wording matched the review. OPINIWEAVE AI uses Neutral when it finds no clear sentiment signal, and recommends human review for this low-evidence result.';}
     else if(label==='Neutral'){classificationExplanation='Some sentiment cues matched, but their combined rule score stayed between the positive and negative ranges, so the result is Neutral.';}
     else if(label==='Positive'){classificationExplanation=`Positive cues (${cueText(overall.pos)}) outweighed the negative cues (${cueText(overall.neg)}), so the rule-based decision is Positive.`;}
     else{classificationExplanation=`Negative cues (${cueText(overall.neg)}) outweighed the positive cues (${cueText(overall.pos)}), so the rule-based decision is Negative.`;}
@@ -401,8 +410,8 @@
   }
 
   let lastAnalysis=null;document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));document.getElementById('single').style.display=btn.dataset.tab==='single'?'grid':'none';document.getElementById('batch').style.display=btn.dataset.tab==='batch'?'block':'none';}));
-  document.querySelectorAll('.example').forEach(b=>b.addEventListener('click',()=>{document.getElementById('review').value=b.dataset.example;}));
-  document.getElementById('analyze').addEventListener('click',()=>{const box=document.getElementById('result');try{lastAnalysis=analyze(document.getElementById('review').value,document.getElementById('product').value);box.innerHTML=render(lastAnalysis);document.getElementById('downloadOne').addEventListener('click',()=>download('reviewsense-report.json',JSON.stringify(lastAnalysis,null,2),'application/json'));}catch(e){box.innerHTML=`<div class="empty"><strong>${escapeHtml(e.message)}</strong></div>`;}});
+  const reviewField=document.getElementById('review'),productField=document.getElementById('product');document.querySelectorAll('.example').forEach(b=>b.addEventListener('click',()=>{reviewField.value=b.dataset.example;productField.value=b.dataset.product||'';reviewField.focus();}));
+  document.getElementById('analyze').addEventListener('click',()=>{const box=document.getElementById('result');try{lastAnalysis=analyze(document.getElementById('review').value,document.getElementById('product').value);box.innerHTML=render(lastAnalysis);document.getElementById('downloadOne').addEventListener('click',()=>download('opiniweave-report.json',JSON.stringify(lastAnalysis,null,2),'application/json'));}catch(e){box.innerHTML=`<div class="empty"><strong>${escapeHtml(e.message)}</strong></div>`;}});
   function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
   document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{}));
   const fileInput=document.getElementById('csvfile'),batchButton=document.getElementById('batchAnalyze');fileInput.addEventListener('change',()=>{batchButton.disabled=!fileInput.files.length;});
@@ -443,9 +452,9 @@
       document.getElementById('downloadCsv').addEventListener('click',()=>{
         const cols=['original_review','product','detected_language','overall_sentiment','aspects','evidence','confidence','ambiguity_warnings','needs_human_review'];
         const lines=[cols.map(csvEscape).join(','),...batchData.map(x=>cols.map(k=>csvEscape(x[k])).join(','))];
-        download('reviewsense-analysis.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8');
+        download('opiniweave-analysis.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8');
       });
-      document.getElementById('downloadJson').addEventListener('click',()=>download('reviewsense-analysis.json',JSON.stringify(batchData,null,2),'application/json'));
+      document.getElementById('downloadJson').addEventListener('click',()=>download('opiniweave-analysis.json',JSON.stringify(batchData,null,2),'application/json'));
     }catch(e){out.innerHTML=`<div class="warn">${escapeHtml(e.message)}</div>`;}
   });
 
